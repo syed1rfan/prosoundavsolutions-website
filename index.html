@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="hsl(222 47% 7%)">
+  <meta name="description" content="Prosound AV Solutions is temporarily under maintenance. We will be back shortly.">
+  <title>Prosound AV Solutions | Under Maintenance</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: hsl(222 47% 7%);
+      --bg-deep: hsl(224 58% 5%);
+      --surface: hsl(222 34% 12% / 0.76);
+      --surface-strong: hsl(222 32% 15% / 0.92);
+      --border: hsl(220 24% 100% / 0.10);
+      --border-strong: hsl(220 24% 100% / 0.16);
+      --text: hsl(210 40% 97%);
+      --muted: hsl(218 22% 72%);
+      --faint: hsl(218 18% 54%);
+      --accent: hsl(174 84% 58%);
+      --accent-2: hsl(221 92% 66%);
+      --glow: hsl(174 84% 58% / 0.18);
+      --shadow: 0 24px 80px hsl(224 70% 2% / 0.55);
+      --radius: 24px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, hsl(174 84% 42% / 0.16), transparent 42%),
+        radial-gradient(circle at 85% 20%, hsl(221 92% 60% / 0.16), transparent 46%),
+        radial-gradient(circle at 50% 110%, hsl(174 84% 42% / 0.10), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg-deep));
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(hsl(220 24% 100% / 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(220 24% 100% / 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 20%, transparent 78%);
+    }
+
+    .shell {
+      position: relative;
+      width: min(100%, 720px);
+      z-index: 1;
+    }
+
+    .card {
+      position: relative;
+      padding: clamp(28px, 5vw, 56px);
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--surface-strong), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      isolation: isolate;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--glow), transparent 38%, transparent 62%, hsl(221 92% 66% / 0.12));
+      opacity: 0.9;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: clamp(28px, 5vw, 44px);
+    }
+
+    .mark {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      flex: 0 0 auto;
+      color: var(--accent);
+      background: hsl(174 84% 58% / 0.10);
+      border: 1px solid hsl(174 84% 58% / 0.24);
+      border-radius: 14px;
+    }
+
+    .mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      display: block;
+      margin-top: 2px;
+      color: var(--faint);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 7px 13px;
+      color: hsl(174 84% 82%);
+      background: hsl(174 84% 58% / 0.09);
+      border: 1px solid hsl(174 84% 58% / 0.22);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 hsl(174 84% 58% / 0.45);
+      animation: pulse 2.4s infinite;
+    }
+
+    h1 {
+      max-width: 16ch;
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 3.9rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+    }
+
+    h1 span {
+      color: transparent;
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .lead {
+      max-width: 54ch;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.12rem);
+    }
+
+    .progress {
+      margin-top: 34px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 11px;
+    }
+
+    .progress-label {
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-note {
+      color: var(--faint);
+      font-size: 0.82rem;
+    }
+
+    .track {
+      position: relative;
+      height: 6px;
+      overflow: hidden;
+      background: hsl(220 24% 100% / 0.08);
+      border-radius: 999px;
+    }
+
+    .track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: inherit;
+      animation: sweep 2.8s var(--ease) infinite;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    button {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 18px;
+      color: hsl(222 47% 8%);
+      background: linear-gradient(100deg, var(--accent), hsl(174 84% 66%));
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), filter 0.2s var(--ease);
+      box-shadow: 0 12px 30px hsl(174 84% 42% / 0.22);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 36px hsl(174 84% 42% / 0.30);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    .hint {
+      color: var(--faint);
+      font-size: 0.86rem;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      margin-top: clamp(28px, 5vw, 42px);
+      padding-top: 20px;
+      color: var(--faint);
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    @keyframes pulse {
+      70% {
+        box-shadow: 0 0 0 9px hsl(174 84% 58% / 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 hsl(174 84% 58% / 0);
+      }
+    }
+
+    @keyframes sweep {
+      0% {
+        transform: translateX(-110%);
+      }
+      60%,
+      100% {
+        transform: translateX(245%);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        border-radius: 20px;
+      }
+
+      .progress-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot,
+      .track::after {
+        animation: none;
+      }
+
+      button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card" aria-labelledby="page-title">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h2l2.2-6 3.1 12 3.1-15 3.1 15 2.2-6H21"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">Prosound AV Solutions</p>
+          <span class="brand-sub">Service update</span>
+        </div>
+      </div>
+
+      <div class="status" role="status">
+        <span class="dot" aria-hidden="true"></span>
+        Maintenance in progress
+      </div>
+
+      <h1 id="page-title">We are preparing <span>something better.</span></h1>
+      <p class="lead">
+        Our site is temporarily under maintenance while we make a few improvements.
+        Please check back shortly. Thank you for your patience.
+      </p>
+
+      <div class="progress" aria-label="Maintenance progress">
+        <div class="progress-head">
+          <span class="progress-label">Site update</span>
+          <span class="progress-note">We will be back soon</span>
+        </div>
+        <div class="track" aria-hidden="true"></div>
+      </div>
+
+      <div class="actions">
+        <button id="refresh" type="button">Refresh page</button>
+        <span class="hint">No action is needed from your side.</span>
+      </div>
+
+      <footer>
+        <span>&copy; <span id="year">2026</span> Prosound Electronics FZE LLC</span>
+        <span>Sharjah, UAE</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("refresh").addEventListener("click", function () {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>

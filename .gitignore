@@ -1,0 +1,9 @@
+# Internal plans, notes and documentation (kept local, never pushed)
+/docs/
+/plans/
+/notes/
+*.md
+!/README.md
+
+# OS / editor noise
+.DS_Store
